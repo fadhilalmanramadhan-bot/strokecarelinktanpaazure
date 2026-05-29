@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StrokeCare Link</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="vue-styles.css" />
+</head>
+
+<body>
+
+  <!-- ===== LANDING PAGE ===== -->
+  <div id="page-landing" class="page">
+    <div class="navbar">
+      <div class="logo">
+        <img src="logo.png" alt="StrokeCare Link" class="logo-img">
+      </div>
+      <div class="nav-right">
+        <a href="#" class="nav-link" onclick="navigate('login')">Login</a>
+        <a href="#" class="btn-small" onclick="navigate('register')">Get Started</a>
+      </div>
+    </div>
+    <div class="hero">
+      <div class="badge">Smart Rehabilitation System</div>
+      <h1 class="hero-title">Rehabilitasi Stroke Lebih Terpantau & Terarah</h1>
+      <p class="hero-desc">
+        Sistem monitoring latihan pasien berbasis digital untuk membantu
+        dokter dan pasien memantau perkembangan secara real-time.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="navigate('login')">Mulai Sekarang</button>
+        <a href="#" class="btn-secondary" onclick="navigate('register')">Daftar</a>
+      </div>
+    </div>
+    <div class="features">
+      <div class="feature-card">
+        <h3>Monitoring Real-Time</h3>
+        <p>Tracking latihan pasien secara langsung</p>
+      </div>
+      <div class="feature-card">
+        <h3>Jadwal Rehabilitasi</h3>
+        <p>Pengaturan sesi latihan lebih rapi</p>
+      </div>
+      <div class="feature-card">
+        <h3>Analisis Progress</h3>
+        <p>Melihat perkembangan pasien secara otomatis</p>
+      </div>
+    </div>
+    <div class="footer">
+      © 2026 StrokeCare Link. All rights reserved. | <a href="privacy-policy.html"
+        style="color: #64748b; text-decoration: underline;">Kebijakan Privasi</a>
+    </div>
+  </div>
+
+  <!-- ===== AUTH LAYOUT WRAPPER ===== -->
+  <div id="page-login" class="page auth-wrapper hidden">
+    <div class="auth-center">
+      <div class="auth-header">
+        <img src="logo.png" alt="StrokeCare Link" class="logo-img">
+        <p>Sistem Monitoring Rehabilitasi Pasien Stroke</p>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h2>Masuk ke Akun</h2>
+          <p>Masukkan kredensial Anda untuk melanjutkan</p>
+        </div>
+        <div class="card-content">
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input id="login-email" type="email" placeholder="nama@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" placeholder="••••••••" />
+          </div>
+          <div class="form-group">
+            <label for="login-role">Login sebagai</label>
+            <select id="login-role">
+              <option value="patient">Pasien</option>
+              <option value="doctor">Dokter</option>
+            </select>
+          </div>
+
+          <button class="btn-primary w-full" id="btn-login-submit" onclick="handleLogin()">Masuk</button>
+          <p class="text-center text-sm mt-3">
+            Belum punya akun?
+            <a href="#" onclick="navigate('register')">Daftar di sini</a>
+          </p>
+          <div class="text-center mt-6">
+            <button class="btn-ribbon" onclick="navigate('landing')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+              Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-register" class="page auth-wrapper hidden">
+    <div class="auth-center">
+      <div class="auth-header">
+        <img src="logo.png" alt="StrokeCare Link" class="logo-img">
+        <p>Sistem Monitoring Rehabilitasi Pasien Stroke</p>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h2>Buat Akun Baru</h2>
+          <p>Daftar untuk memulai rehabilitasi</p>
+        </div>
+        <div class="card-content">
+          <div class="form-group">
+            <label for="reg-name">Nama Lengkap</label>
+            <input id="reg-name" type="text" placeholder="Nama Anda" />
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Email</label>
+            <input id="reg-email" type="email" placeholder="nama@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Password</label>
+            <input id="reg-password" type="password" placeholder="••••••••" />
+          </div>
+          <div class="form-group">
+            <label for="reg-whatsapp">Nomor WhatsApp</label>
+            <input id="reg-whatsapp" type="text" placeholder="08..." />
+          </div>
+          <div class="form-group" id="reg-gender-group">
+            <label for="reg-gender">Jenis Kelamin</label>
+            <select id="reg-gender">
+              <option value="Laki-laki">Laki-laki</option>
+              <option value="Perempuan">Perempuan</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom: 4px;" id="reg-dob-group">
+            <label for="reg-dob">Tanggal Lahir Pasien</label>
+            <input id="reg-dob" type="date" />
+          </div>
+          <p id="reg-dob-help" style="font-size:12px; color:#64748b; margin-bottom:16px;">Tanggal lahir digunakan untuk
+            menghitung usia pasien secara otomatis.</p>
+          <div class="form-group">
+            <label for="reg-role">Role</label>
+            <select id="reg-role">
+              <option value="patient">Pasien</option>
+              <option value="doctor">Dokter/Fisioterapis</option>
+            </select>
+          </div>
+
+          <button class="btn-primary w-full" id="btn-reg-submit" onclick="handleRegister()">Daftar</button>
+          <p class="text-center text-sm mt-3">
+            Sudah punya akun?
+            <a href="#" onclick="navigate('login')">Masuk di sini</a>
+          </p>
+          <div class="text-center mt-6">
+            <button class="btn-ribbon" onclick="navigate('landing')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+              Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MAIN APP (PATIENT) ===== -->
+  <div id="page-app" class="page app-layout hidden">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="logo.png" alt="StrokeCare Link" class="logo-img">
+        <h3 id="sidebar-username" style="font-size: 16px; font-weight: 600; color: #0f172a; margin-bottom: 4px;"></h3>
+        <span id="sidebar-role" class="badge-role mt-2"></span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item" data-path="dashboard" onclick="showSection('dashboard')">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <polyline points="9 22 9 12 15 12 15 22" />
+            </svg></span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-path="profile" onclick="showSection('profile')">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg></span>
+          <span>Profil</span>
+        </a>
+        <a href="#" class="nav-item" data-path="schedule" onclick="showSection('schedule')">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg></span>
+          <span>Jadwal</span>
+        </a>
+        <a href="#" class="nav-item" data-path="monitoring" onclick="showSection('monitoring')">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg></span>
+          <span>Monitoring</span>
+        </a>
+        <a href="#" class="nav-item" data-path="feedback" onclick="showSection('feedback')">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg></span>
+          <span>Feedback</span>
+        </a>
+        <a href="#" class="nav-item" data-path="reports" onclick="showSection('reports')">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="20" x2="12" y2="10" />
+              <line x1="18" y1="20" x2="18" y2="4" />
+              <line x1="6" y1="20" x2="6" y2="16" />
+            </svg></span>
+          <span>Laporan</span>
+        </a>
+        <a href="#" class="nav-item" data-path="notifications" onclick="showSection('notifications')">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg></span>
+          <span>Notifikasi</span>
+          <span id="notif-badge" class="badge-notif hidden"></span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn-logout" onclick="handleLogout()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg> Keluar
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <!-- DASHBOARD -->
+      <section id="section-dashboard" class="section">
+        <div class="section-header">
+          <h1 class="section-title">Dashboard</h1>
+          <p id="dashboard-welcome" class="section-subtitle"></p>
+        </div>
+        <div class="stats-grid" id="dashboard-stats"></div>
+        <div class="two-col mt-6">
+          <div class="card" id="dashboard-schedules-card">
+            <div class="card-header">
+              <h3>Jadwal Mendatang</h3>
+              <p>Program latihan yang dijadwalkan</p>
+            </div>
+            <div class="card-content" id="dashboard-schedules-list"></div>
+          </div>
+          <div class="card" id="dashboard-notifs-card">
+            <div class="card-header">
+              <h3>Notifikasi Terbaru</h3>
+              <p>Pengingat dan update terkini</p>
+            </div>
+            <div class="card-content" id="dashboard-notifs-list"></div>
+          </div>
+        </div>
+        <div class="card mt-6">
+          <div class="card-header">
+            <h3>Latihan Terakhir</h3>
+            <p>Riwayat sesi latihan terbaru</p>
+          </div>
+          <div class="card-content" id="dashboard-sessions-list"></div>
+        </div>
+        <div class="action-grid mt-6">
+          <button class="btn-action" onclick="showSection('monitoring')"><svg width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              style="vertical-align:middle;margin-right:6px;">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>Mulai Latihan</button>
+          <button class="btn-action btn-outline" onclick="showSection('schedule')"><svg width="16" height="16"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>Atur Jadwal</button>
+          <button class="btn-action btn-outline" onclick="showSection('reports')"><svg width="16" height="16"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+              <polyline points="17 6 23 6 23 12" />
+            </svg>Lihat Progress</button>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="section-profile" class="section hidden">
+        <div class="section-header">
+          <h1 class="section-title">Profil Pasien</h1>
+          <p class="section-subtitle">Kelola informasi data diri Anda</p>
+        </div>
+        <div class="two-col-profile">
+          <div class="card">
+            <div class="card-header">
+              <h3>Informasi Akun</h3>
+            </div>
+            <div class="card-content text-center">
+              <div class="avatar-circle"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#3b82f6"
+                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg></div>
+              <h2 id="profile-name-display" class="mt-3"></h2>
+              <span id="profile-role-display" class="badge-role mt-2"></span>
+              <div class="profile-info mt-4" id="profile-info-list"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Data Pasien</h3>
+              <p id="profile-edit-subtitle">Informasi lengkap pasien</p>
+            </div>
+            <div class="card-content">
+              <div class="form-group">
+                <label>Nama Lengkap</label>
+                <input id="profile-name-input" type="text" disabled />
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input id="profile-email-input" type="email" disabled />
+              </div>
+              <div class="form-group">
+                <label>Nomor WhatsApp</label>
+                <input id="profile-whatsapp-input" type="text" disabled />
+              </div>
+              <div class="form-group" id="profile-gender-group">
+                <label>Jenis Kelamin</label>
+                <select id="profile-gender-input" disabled>
+                  <option value="">Belum diisi</option>
+                  <option value="Laki-laki">Laki-laki</option>
+                  <option value="Perempuan">Perempuan</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Tanggal Lahir</label>
+                <input id="profile-dob-input" type="date" disabled />
+              </div>
+              <div class="form-group">
+                <label>Usia</label>
+                <input id="profile-age-input" type="text" disabled placeholder="-" />
+              </div>
+
+              <div class="flex gap-2" id="profile-btn-group">
+                <button class="btn-primary" onclick="toggleEditProfile()">Edit Profil</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card mt-6" id="rehab-program-card">
+          <div class="card-header">
+            <h3>Program Rehabilitasi</h3>
+            <p>Jenis latihan yang direkomendasikan</p>
+          </div>
+          <div class="card-content">
+            <div class="two-col-sm">
+              <div class="info-box blue">
+                <h4>Mengangkat Objek</h4>
+                <p>Latihan mengangkat lengan untuk meningkatkan kekuatan bahu dan siku</p>
+              </div>
+              <div class="info-box blue">
+                <h4>Ekstensi Siku</h4>
+                <p>Meluruskan siku dari posisi tekuk untuk pemulihan mobilitas lengan</p>
+              </div>
+              <div class="info-box blue">
+                <h4>Angkat Pergelangan Tangan</h4>
+                <p>Fleksi dan ekstensi pergelangan tangan untuk meningkatkan ROM</p>
+              </div>
+              <div class="info-box blue">
+                <h4>Membuka Tangan</h4>
+                <p>Latihan membuka dan menggenggam untuk fungsi jari pasca stroke</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCHEDULE -->
+      <section id="section-schedule" class="section hidden">
+        <div class="section-header flex-between">
+          <div>
+            <h1 class="section-title">Jadwal Latihan</h1>
+            <p class="section-subtitle">Kelola jadwal program rehabilitasi</p>
+          </div>
+        </div>
+        <div class="schedule-grid" id="schedule-list"></div>
+        <div class="card mt-6">
+          <div class="card-header">
+            <h3>Tips Jadwal Latihan</h3>
+          </div>
+          <div class="card-content">
+            <ul class="tips-list">
+              <li>• Lakukan latihan secara rutin sesuai jadwal yang telah ditentukan</li>
+              <li>• Mulai dengan durasi pendek dan tingkatkan secara bertahap</li>
+              <li>• Istirahat yang cukup di antara sesi latihan</li>
+              <li>• Konsultasikan dengan dokter sebelum mengubah jadwal latihan</li>
+            </ul>
+          </div>
+        </div>
+        <!-- MODAL JADWAL -->
+        <div id="modal-schedule" class="modal-overlay hidden">
+          <div class="modal">
+            <div class="modal-header">
+              <h3>Tambah Jadwal Baru</h3>
+              <p>Buat jadwal latihan rehabilitasi baru</p>
+            </div>
+            <div class="form-group">
+              <label>Hari</label>
+              <select id="sched-day">
+                <option>Senin</option>
+                <option>Selasa</option>
+                <option>Rabu</option>
+                <option>Kamis</option>
+                <option>Jumat</option>
+                <option>Sabtu</option>
+                <option>Minggu</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Waktu</label>
+              <input id="sched-time" type="time" value="09:00" />
+            </div>
+            <div class="form-group">
+              <label>Jenis Latihan</label>
+              <select id="sched-exercise">
+                <option value="Mengangkat Objek">Mengangkat Objek</option>
+                <option value="Ekstensi Siku">Ekstensi Siku</option>
+                <option value="Angkat Pergelangan Tangan">Angkat Pergelangan Tangan</option>
+                <option value="Membuka Tangan">Membuka Tangan</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Durasi (menit)</label>
+              <input id="sched-duration" type="number" value="30" min="15" max="120" />
+            </div>
+            <div class="flex gap-2">
+              <button class="btn-primary" onclick="handleAddSchedule()">Simpan Jadwal</button>
+              <button class="btn-outline" onclick="closeScheduleModal()">Batal</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MONITORING -->
+      <section id="section-monitoring" class="section hidden">
+        <div class="section-header">
+          <h1 class="section-title">Monitoring Latihan</h1>
+          <p class="section-subtitle">Latihan dengan panduan AI real-time</p>
+        </div>
+        <div class="monitoring-grid">
+          <div class="monitoring-camera-col">
+            <div class="card">
+              <div class="card-header flex-between">
+                <div>
+                  <h3>Kamera Monitoring</h3>
+                  <p>Sistem akan mendeteksi gerakan Anda secara otomatis</p>
+                </div>
+                <span id="mon-status-badge" class="badge-outline">Nonaktif</span>
+              </div>
+              <div class="card-content">
+                <div class="camera-box" id="camera-box">
+                  <div id="camera-inactive">
+                    <div class="camera-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                        <circle cx="12" cy="13" r="4" />
+                      </svg></div>
+                    <p class="text-gray">Kamera belum aktif</p>
+                    <p class="text-sm text-gray">Pilih jenis latihan dan klik Mulai</p>
+                  </div>
+                  <div id="camera-active" class="hidden camera-active-view">
+                    <video id="video-feed" autoplay playsinline muted
+                      style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);"></video>
+                    <canvas id="output-canvas"
+                      style="position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1);"></canvas>
+                    <div class="camera-overlay"></div>
+                    <div class="camera-content">
+                      <div class="camera-pulse"><svg width="48" height="48" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                          <polygon points="23 7 16 12 23 17 23 7" />
+                          <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                        </svg></div>
+                      <p>Kamera Aktif - Tracking Gerakan</p>
+
+                    </div>
+                    <div class="rec-badge"><svg width="10" height="10" viewBox="0 0 10 10">
+                        <circle cx="5" cy="5" r="5" fill="white" />
+                      </svg> REC</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="monitoring-side-col">
+            <div class="card">
+              <div class="card-header">
+                <h3>Pengaturan</h3>
+              </div>
+              <div class="card-content">
+                <div class="form-group">
+                  <label>Jenis Latihan</label>
+                  <select id="mon-exercise-type" onchange="handleExerciseChange(this.value)">
+                    <option value="Mengangkat Objek">Mengangkat Objek</option>
+                    <option value="Ekstensi Siku">Ekstensi Siku</option>
+                    <option value="Angkat Pergelangan Tangan">Angkat Pergelangan Tangan</option>
+                    <option value="Membuka Tangan">Membuka Tangan</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Waktu</label>
+                  <div class="timer-display" id="mon-timer">00:00</div>
+                </div>
+                <div class="btn-stack" id="mon-btn-group">
+                  <button class="btn-primary w-full" onclick="handleMonStart()"><svg width="14" height="14"
+                      viewBox="0 0 24 24" fill="currentColor" stroke="none"
+                      style="vertical-align:middle;margin-right:6px;">
+                      <polygon points="5 3 19 12 5 21 5 3" />
+                    </svg>Mulai Latihan</button>
+                </div>
+              </div>
+            </div>
+            <div class="card mt-4">
+              <div class="card-header">
+                <h3>Statistik Real-time</h3>
+              </div>
+              <div class="card-content">
+                <div class="stat-row"><span>Gerakan Terdeteksi</span><span id="mon-movements">0</span></div>
+                <div class="stat-row green"><span>Benar</span><span id="mon-correct">0</span></div>
+                <div class="stat-row red"><span>Salah</span><span id="mon-wrong">0</span></div>
+                <div class="form-group mt-3">
+                  <div class="flex-between text-sm mb-1"><span>Akurasi</span><span id="mon-accuracy">0%</span></div>
+                  <div class="progress-bar">
+                    <div class="progress-fill" id="mon-progress" style="width:0%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="mon-feedback-box" class="card mt-4 hidden"></div>
+        <div class="card mt-4">
+          <div class="card-header">
+            <h3>Panduan Latihan</h3>
+          </div>
+          <div class="card-content">
+            <div class="two-col-sm">
+              <div>
+                <h4 class="text-sm mb-2">Panduan Latihan:</h4>
+                <ul class="tips-list" id="mon-exercise-guide">
+                  <li>• Angkat lengan ke atas secara perlahan</li>
+                  <li>• Pastikan siku menekuk saat mengangkat</li>
+                  <li>• Turunkan lengan dengan terkontrol</li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="text-sm mb-2">Saat Latihan:</h4>
+                <ul class="tips-list">
+                  <li>• Ikuti feedback yang diberikan sistem</li>
+                  <li>• Lakukan gerakan dengan perlahan</li>
+                  <li>• Jeda jika merasa lelah</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEEDBACK -->
+      <section id="section-feedback" class="section hidden">
+        <div class="section-header">
+          <h1 class="section-title">Feedback & Evaluasi</h1>
+          <p class="section-subtitle">Riwayat hasil latihan dan feedback sistem</p>
+        </div>
+
+        <div id="doctor-feedback-list" style="margin-bottom: 24px;"></div>
+
+        <div id="feedback-list"></div>
+        <div class="card mt-6" id="feedback-summary" style="display:none">
+          <div class="card-header">
+            <h3>Ringkasan Feedback</h3>
+          </div>
+          <div class="card-content">
+            <div class="three-col">
+              <div class="info-box blue">
+                <p class="text-sm text-gray">Total Sesi Latihan</p>
+                <p class="text-3xl" id="fb-total"></p>
+              </div>
+              <div class="info-box green">
+                <p class="text-sm text-gray">Rata-rata Skor</p>
+                <p class="text-3xl" id="fb-avg"></p>
+              </div>
+              <div class="info-box purple">
+                <p class="text-sm text-gray">Total Gerakan Benar</p>
+                <p class="text-3xl" id="fb-correct-total"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REPORTS -->
+      <section id="section-reports" class="section hidden">
+        <div class="section-header">
+          <h1 class="section-title">Laporan & Progress</h1>
+        </div>
+        <div class="stats-grid" id="reports-stats"></div>
+        <div class="card mt-6" id="reports-table-card">
+          <div class="card-header">
+            <h3>Riwayat Sesi Latihan</h3>
+          </div>
+          <div class="card-content overflow-x">
+            <table class="data-table" id="reports-table">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Latihan</th>
+                  <th>Skor</th>
+                  <th>Benar</th>
+                  <th>Salah</th>
+                  <th>Akurasi</th>
+                </tr>
+              </thead>
+              <tbody id="reports-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- NOTIFICATIONS -->
+      <section id="section-notifications" class="section hidden">
+        <div class="section-header flex-between">
+          <div>
+            <h1 class="section-title" id="notif-title">Notifikasi</h1>
+            <p class="section-subtitle">Pengingat dan update sistem</p>
+          </div>
+          <div class="flex gap-2">
+            <button class="btn-primary" id="mark-all-btn" onclick="handleMarkAllRead()"><svg width="14" height="14"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>Tandai Semua</button>
+          </div>
+        </div>
+        <div id="notif-list"></div>
+        <div class="card mt-6">
+          <div class="card-header">
+            <h3>Pengaturan Notifikasi</h3>
+          </div>
+          <div class="card-content">
+            <div class="notif-setting">
+              <div>
+                <p>Pengingat Jadwal Latihan</p>
+                <p class="text-sm text-gray">Notifikasi saat waktu latihan tiba</p>
+              </div><span class="badge-active">Aktif</span>
+            </div>
+            <div class="notif-setting">
+              <div>
+                <p>Notifikasi Hasil Latihan</p>
+                <p class="text-sm text-gray">Update setelah sesi latihan selesai</p>
+              </div><span class="badge-active">Aktif</span>
+            </div>
+            <div class="notif-setting">
+              <div>
+                <p>Progress Mingguan</p>
+                <p class="text-sm text-gray">Laporan perkembangan setiap minggu</p>
+              </div><span class="badge-active">Aktif</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===== DOCTOR DASHBOARD ===== -->
+  <div id="page-doctor" class="page hidden">
+    <div class="doctor-wrapper" style="max-width: 1200px; margin: 0 auto; padding: 32px 20px;">
+      <div class="doctor-logo-container" style="text-align: center; margin-bottom: 40px;">
+        <img src="logo.png" alt="StrokeCare Link" class="logo-img" style="height: 80px;">
+      </div>
+
+      <div class="doctor-header flex-between mb-6">
+        <div>
+          <h1 style="font-size: 28px; font-weight: 700; margin-bottom: 4px;">Dashboard Dokter</h1>
+          <p class="text-gray" style="font-size: 14px;">Monitoring progress pasien, input jadwal, dan input feedback
+            latihan</p>
+        </div>
+        <button class="btn-outline" onclick="handleLogout()" style="display: flex; align-items: center; gap: 8px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>Keluar
+        </button>
+      </div>
+
+      <div class="stats-grid" id="doctor-stats">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-top: 24px;">
+        <!-- Kiri: Daftar Pasien -->
+        <div>
+          <h2 class="mb-3" style="font-size: 20px; font-weight: 600;">Daftar Pasien</h2>
+          <div id="doctor-patient-list" style="display: flex; flex-direction: column; gap: 12px;">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Kanan: Form Input -->
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <!-- Input Jadwal -->
+          <div class="card">
+            <div class="card-header">
+              <h3 style="font-size: 15px; font-weight: 600; margin-bottom: 2px;">Input Jadwal Pasien</h3>
+              <p style="font-size: 12px; color: #64748b;">Jadwal yang dibuat dokter akan tampil di akun pasien.</p>
+            </div>
+            <div class="card-content">
+              <div class="form-group">
+                <label>Pilih Pasien</label>
+                <select id="doc-sched-patient"></select>
+              </div>
+              <div class="form-group">
+                <label>Hari</label>
+                <select id="doc-sched-day">
+                  <option value="Senin">Senin</option>
+                  <option value="Selasa">Selasa</option>
+                  <option value="Rabu">Rabu</option>
+                  <option value="Kamis">Kamis</option>
+                  <option value="Jumat">Jumat</option>
+                  <option value="Sabtu">Sabtu</option>
+                  <option value="Minggu">Minggu</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Waktu</label>
+                <input id="doc-sched-time" type="time" value="09:00" />
+              </div>
+              <div class="form-group">
+                <label>Jenis Latihan</label>
+                <select id="doc-sched-exercise">
+                  <option value="Mengangkat Objek">Mengangkat Objek</option>
+                  <option value="Ekstensi Siku">Ekstensi Siku</option>
+                  <option value="Angkat Pergelangan Tangan">Angkat Pergelangan Tangan</option>
+                  <option value="Membuka Tangan">Membuka Tangan</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Durasi Latihan (menit)</label>
+                <input id="doc-sched-duration" type="number" value="30" />
+              </div>
+              <button class="btn-primary w-full" onclick="handleDocAddSchedule()">Simpan Jadwal</button>
+            </div>
+          </div>
+
+          <!-- Input Feedback -->
+          <div class="card">
+            <div class="card-header">
+              <h3 style="font-size: 15px; font-weight: 600; margin-bottom: 2px;">Input Feedback Latihan</h3>
+              <p style="font-size: 12px; color: #64748b;">Feedback dokter akan tampil di menu Feedback pasien.</p>
+            </div>
+            <div class="card-content">
+              <div class="form-group">
+                <label>Pilih Pasien</label>
+                <select id="doc-feedback-patient"></select>
+              </div>
+              <div class="form-group">
+                <label>Feedback Dokter</label>
+                <textarea id="doc-feedback-text" rows="3"
+                  placeholder="Contoh: Gerakan pasien sudah lebih stabil. Lanjutkan latihan siku 3 kali seminggu."></textarea>
+              </div>
+              <button class="btn-primary w-full" onclick="handleDocAddFeedback()">Kirim Feedback</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DETAIL PASIEN (DOKTER) -->
+  <div id="modal-doc-patient" class="modal-overlay hidden">
+    <div class="modal" style="max-width: 900px; width: 95%;">
+      <div class="modal-header flex-between mb-4">
+        <div>
+          <h2 id="doc-patient-name" style="font-size: 24px; font-weight: 700;">Detail Laporan Pasien</h2>
+          <p class="text-sm text-gray" id="doc-patient-sub">Memuat data...</p>
+        </div>
+        <button class="btn-outline" onclick="closeDocPatientModal()">Tutup</button>
+      </div>
+
+      <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+        <!-- Stats -->
+        <div class="stats-grid mb-6" id="doc-patient-stats"></div>
+
+        <!-- Tabel Riwayat -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Riwayat Sesi Latihan</h3>
+          </div>
+          <div class="card-content overflow-x">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Latihan</th>
+                  <th>Skor</th>
+                  <th>Benar</th>
+                  <th>Salah</th>
+                  <th>Akurasi</th>
+                </tr>
+              </thead>
+              <tbody id="doc-patient-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 404 ===== -->
+  <div id="page-notfound" class="page hidden">
+    <div class="notfound-center">
+      <h1 class="text-9xl">404</h1>
+      <h2>Halaman Tidak Ditemukan</h2>
+      <p class="text-gray">Maaf, halaman yang Anda cari tidak dapat ditemukan.</p>
+      <button class="btn-primary mt-4" onclick="navigate('dashboard')"><svg width="16" height="16" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          style="vertical-align:middle;margin-right:6px;">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>Kembali ke Dashboard</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast-container"></div>
+
+  <!-- COOKIE BANNER -->
+  <div id="cookie-banner" class="cookie-banner hidden">
+    <div class="cookie-content">
+      <p>Kami menggunakan cookies untuk meningkatkan pengalaman pengguna. Dengan melanjutkan, Anda menyetujui <a
+          href="privacy-policy.html">Kebijakan Privasi</a> kami.</p>
+      <div class="cookie-actions">
+        <button class="btn-outline" onclick="rejectCookies()">Tolak Semua</button>
+        <button class="btn-primary" onclick="acceptCookies()">Terima Semua</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/holistic/holistic.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="vision.js"></script>
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="firebese.js"></script>
+  <script src="app.js"></script>
+  <!-- Vue 3 Integration -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script src="vue-app.js"></script>
+</body>
+
+</html>
